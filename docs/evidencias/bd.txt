@@ -1,0 +1,63 @@
+mysql> SELECT VERSION() AS version;
++---------+
+| version |
++---------+
+| 8.0.46  |
++---------+
+
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_finanzas  |
++---------------------+
+| categorias          |
+| compras_super       |
+| compras_super_items |
+| eventos_calendario  |
+| movimientos         |
+| pagos_realizados    |
+| presupuestos        |
+| usuarios            |
++---------------------+
+
+mysql> SELECT id, nombre, email, CONCAT(LEFT(password_hash, 22), '...') AS password_hash, CHAR_LENGTH(password_hash) AS longitud FROM usuarios WHERE email LIKE '%.demo@ejemplo.com';
++----+------------------------+-------------------------+---------------------------+----------+
+| id | nombre                 | email                   | password_hash             | longitud |
++----+------------------------+-------------------------+---------------------------+----------+
+| 18 | María Fernanda López   | maria.demo@ejemplo.com  | $2b$12$cLBY.t4CFn0thE0... |       60 |
+| 19 | Carlos Ruiz Mendoza    | carlos.demo@ejemplo.com | $2b$12$Lrvr3B2TTMLFiN1... |       60 |
++----+------------------------+-------------------------+---------------------------+----------+
+
+mysql> SELECT m.id, m.usuario_id, m.tipo, m.monto, m.fecha, m.concepto, c.nombre AS categoria FROM movimientos m JOIN categorias c ON c.id = m.categoria_id JOIN usuarios u ON u.id = m.usuario_id WHERE u.email = 'maria.demo@ejemplo.com' ORDER BY m.fecha DESC, m.id DESC;
++----+------------+---------+----------+------------+--------------------------------+------------+
+| id | usuario_id | tipo    | monto    | fecha      | concepto                       | categoria  |
++----+------------+---------+----------+------------+--------------------------------+------------+
+| 52 |         18 | gasto   |   217.00 | 2026-11-11 | Compra de súper (3 productos)  | Súper      |
+| 46 |         18 | gasto   |   640.00 | 2026-11-11 | Recibo de internet             | Servicios  |
+| 45 |         18 | gasto   |   850.50 | 2026-11-11 | Despensa de la semana          | Comida     |
+| 43 |         18 | gasto   |   250.00 | 2026-11-11 | Pasajes de la semana           | Transporte |
+| 42 |         18 | ingreso | 12000.00 | 2026-11-11 | Pago quincenal                 | Salario    |
+| 44 |         18 | gasto   |  3500.00 | 2026-11-01 | Renta del departamento         | Renta      |
+| 48 |         18 | ingreso | 11500.00 | 2026-10-15 | Pago quincenal                 | Salario    |
+| 51 |         18 | gasto   |   300.00 | 2026-10-12 | Pasajes                        | Transporte |
+| 50 |         18 | gasto   |   900.00 | 2026-10-10 | Despensa                       | Comida     |
+| 49 |         18 | gasto   |  3500.00 | 2026-10-01 | Renta del departamento         | Renta      |
++----+------------+---------+----------+------------+--------------------------------+------------+
+
+mysql> SELECT p.periodo, c.nombre AS categoria, p.monto FROM presupuestos p JOIN categorias c ON c.id = p.categoria_id JOIN usuarios u ON u.id = p.usuario_id WHERE u.email = 'maria.demo@ejemplo.com';
++---------+------------+---------+
+| periodo | categoria  | monto   |
++---------+------------+---------+
+| 2026-11 | Renta      | 3500.00 |
+| 2026-11 | Comida     | 2000.00 |
+| 2026-11 | Transporte | 1000.00 |
+| 2026-11 | Servicios  |  600.00 |
++---------+------------+---------+
+
+mysql> SELECT u.email, COUNT(m.id) AS movimientos FROM usuarios u LEFT JOIN movimientos m ON m.usuario_id = u.id WHERE u.email LIKE '%.demo@ejemplo.com' GROUP BY u.id, u.email;
++-------------------------+-------------+
+| email                   | movimientos |
++-------------------------+-------------+
+| carlos.demo@ejemplo.com |           0 |
+| maria.demo@ejemplo.com  |          10 |
++-------------------------+-------------+
+

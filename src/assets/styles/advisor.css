@@ -1,0 +1,7 @@
+.ai-gpt-advisor {
+  background:#fff; border-radius:8px; padding:1rem; box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.ai-gpt-advisor h2 { margin-top:0; }
+.ai-gpt-advisor button { padding:.6rem 1rem; background:#10a37f; border:none; color:#fff; border-radius:6px; cursor:pointer; }
+.ai-gpt-advisor .error { margin-top:.6rem; color:#d32f2f; }
+.ai-gpt-advisor .respuesta { margin-top:.8rem; line-height:1.4; }

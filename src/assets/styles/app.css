@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #eef5f2;
+  --text: #17202a;
+  --muted: #637083;
+  --line: #dfe7ef;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --accent: #1769aa;
+  --danger: #b91c1c;
+  --shadow: 0 16px 40px rgba(18, 38, 63, .10);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #111827;
+  --surface-muted: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --line: #334155;
+  --primary: #2dd4bf;
+  --primary-dark: #5eead4;
+  --accent: #60a5fa;
+  --danger: #f87171;
+  --shadow: 0 16px 40px rgba(0, 0, 0, .28);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .calculator-block,
+:root[data-theme="dark"] .profile-overview,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .summary-card,
+:root[data-theme="dark"] .home-hero,
+:root[data-theme="dark"] .home-card,
+:root[data-theme="dark"] .home-metrics article,
+:root[data-theme="dark"] .news-hero,
+:root[data-theme="dark"] .news-toolbar,
+:root[data-theme="dark"] .news-summary article,
+:root[data-theme="dark"] .news-card,
+:root[data-theme="dark"] .news-state {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .top-nav,
+:root[data-theme="dark"] .budget-metrics article,
+:root[data-theme="dark"] .cal-summary article,
+:root[data-theme="dark"] .completion-card,
+:root[data-theme="dark"] .summary-list li,
+:root[data-theme="dark"] .expense-row,
+:root[data-theme="dark"] .day-cell,
+:root[data-theme="dark"] .home-list li {
+  background: #1f2937;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .top-nav button,
+:root[data-theme="dark"] .quick-actions button,
+:root[data-theme="dark"] .feed-selector button,
+:root[data-theme="dark"] .cal-filter button,
+:root[data-theme="dark"] .quick-categories button,
+:root[data-theme="dark"] .ghost-action {
+  background: #1f2937;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+button, input, select { font: inherit; }
+button { touch-action: manipulation; }
+
+.app-container { min-height: 100vh; }
+
+.card {
+  background: var(--surface);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.btn,
+.profile-form button,
+.row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn.primary,
+.profile-form button,
+.row button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn.primary:hover,
+.profile-form button:hover,
+.row button:hover { background: var(--primary-dark); }
+
+.btn.ghost {
+  background: #eef2f7;
+  color: var(--text);
+}
+
+input,
+select,
+.profile-form input,
+.row input {
+  padding: .7rem .8rem;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  outline: 3px solid rgba(15, 118, 110, .14);
+}
+
+.muted { color: var(--muted); }
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: 230px;
+  padding: .55rem .65rem;
+  border-radius: 8px;
+  background: #17202a;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .22);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+[data-tip]::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: calc(100% + 2px);
+  z-index: 21;
+  border: 6px solid transparent;
+  border-top-color: #17202a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+
+[data-tip]:hover::after,
+[data-tip]:hover::before,
+[data-tip]:focus-within::after,
+[data-tip]:focus-within::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .card { padding: .9rem; }
+
+  [data-tip]::after {
+    max-width: min(230px, calc(100vw - 2rem));
+  }
+}

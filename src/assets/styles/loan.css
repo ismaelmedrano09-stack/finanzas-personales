@@ -1,0 +1,28 @@
+.loan-card { padding: 16px; }
+.loan-grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+.field { grid-column: span 4; display: flex; flex-direction: column; }
+.field label { font-weight: 600; margin-bottom: 6px; color: #374151; }
+.field input, .field select {
+  height: 42px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 8px;
+}
+
+.loan-results { margin-top: 14px; }
+.loan-results h3 { margin: 2px 0 8px; }
+.loan-results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 8px; }
+.loan-results li { background: #f8fafc; border: 1px solid #eef2f6; border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; }
+
+.amort-toggle { margin-top: 12px; }
+.amort-table { margin-top: 8px; border: 1px solid #eef2f6; border-radius: 8px; overflow: hidden; }
+.amort-row { display: grid; grid-template-columns: 70px 1fr 1fr 1fr 1fr; gap: 8px; padding: 8px 10px; align-items: center; }
+.amort-head { background: #f3f4f6; font-weight: 700; }
+.amort-row:nth-child(odd) { background: #ffffff; }
+@media (max-width: 900px) {
+  .field { grid-column: 1 / -1; }
+  .loan-results ul { grid-template-columns: 1fr; }
+  .amort-row { grid-template-columns: 60px 1fr 1fr; }
+}

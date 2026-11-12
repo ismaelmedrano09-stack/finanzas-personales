@@ -1,0 +1,371 @@
+/* Estilos compartidos por los módulos financieros: movimientos, categorías,
+   presupuesto, reportes y súper. Usan las variables de app.css, por lo que
+   funcionan en modo claro y oscuro. */
+
+.fin-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.fin-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.fin-card h3 {
+  margin: 0 0 .2rem;
+  font-size: 1.05rem;
+}
+
+.fin-card > p.muted,
+.fin-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.fin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .9rem;
+}
+
+.fin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Selector de periodo */
+.periodo-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.periodo-selector .btn {
+  min-height: 40px;
+  padding: .4rem .8rem;
+}
+
+.periodo-actual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 11.5rem;
+  min-height: 40px;
+  justify-content: center;
+  padding: 0 .8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.periodo-actual span::first-letter,
+.mes-inicial::first-letter {
+  text-transform: uppercase;
+}
+
+.periodo-actual span,
+.mes-inicial {
+  display: inline-block;
+}
+
+/* El input nativo cubre la etiqueta: al tocarla se abre el selector de mes. */
+.periodo-actual input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.periodo-actual:focus-within {
+  outline: 3px solid rgba(15, 118, 110, .25);
+}
+
+/* Indicadores */
+.fin-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.fin-metrics article {
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.fin-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.fin-metrics strong {
+  display: block;
+  margin-top: .25rem;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+
+.fin-metrics small {
+  display: block;
+  margin-top: .15rem;
+  color: var(--muted);
+}
+
+.positivo { color: #15803d; }
+.negativo { color: var(--danger); }
+:root[data-theme="dark"] .positivo { color: #4ade80; }
+
+/* Formularios */
+.fin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .75rem;
+  align-items: end;
+}
+
+.fin-form label,
+.fin-field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.fin-form input,
+.fin-form select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.fin-form .ancho { grid-column: span 2; }
+
+.fin-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.btn.peligro {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid currentColor;
+}
+
+.btn.chico {
+  min-height: 34px;
+  padding: .3rem .65rem;
+  font-size: .85rem;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+:root[data-theme="dark"] .btn.ghost {
+  background: #1f2937;
+  color: var(--text);
+}
+
+/* Selector ingreso / gasto */
+.tipo-toggle {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.tipo-toggle button {
+  min-height: 36px;
+  padding: .35rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.tipo-toggle button.activo.gasto { background: #b91c1c; color: #fff; }
+.tipo-toggle button.activo.ingreso { background: #15803d; color: #fff; }
+
+/* Tablas */
+.fin-tabla-wrap { overflow-x: auto; }
+
+.fin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .93rem;
+}
+
+.fin-tabla th,
+.fin-tabla td {
+  padding: .6rem .55rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.fin-tabla th {
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fin-tabla .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fin-tabla tfoot td {
+  border-bottom: 0;
+  font-weight: 800;
+}
+
+.fin-tabla input {
+  width: 8.5rem;
+  max-width: 100%;
+  min-height: 38px;
+  text-align: right;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+}
+
+.cat-chip i {
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+}
+
+/* Barra de avance del presupuesto */
+.barra {
+  height: 8px;
+  min-width: 90px;
+  border-radius: 99px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--primary);
+}
+
+.barra.alerta i { background: #d97706; }
+.barra.excedido i { background: var(--danger); }
+
+/* Mensajes */
+.fin-aviso {
+  margin: 0;
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.fin-aviso.error { background: #fef2f2; color: #b91c1c; }
+.fin-aviso.ok { background: #ecfdf5; color: #047857; }
+.fin-aviso.info { background: var(--surface-muted); color: var(--text); }
+
+.fin-vacio {
+  padding: 1.4rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.fin-vacio strong {
+  display: block;
+  margin-bottom: .2rem;
+  color: var(--text);
+}
+
+.fin-chart {
+  position: relative;
+  height: 300px;
+}
+
+.fin-lista {
+  display: grid;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fin-lista li {
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .fin-grid-2 { grid-template-columns: 1fr; }
+  .fin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .fin-form { grid-template-columns: 1fr 1fr; }
+  .fin-form .ancho,
+  .fin-form .completo { grid-column: 1 / -1; }
+  .periodo-actual { flex: 1; min-width: 0; }
+
+  /* En teléfono cada fila de la tabla se muestra como tarjeta. */
+  .fin-tabla.apilable thead { display: none; }
+  .fin-tabla.apilable tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .15rem .75rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fin-tabla.apilable td {
+    padding: 0;
+    border: 0;
+  }
+  .fin-tabla.apilable td.fila-completa { grid-column: 1 / -1; }
+  .fin-tabla.apilable td[data-etiqueta]::before {
+    content: attr(data-etiqueta) ": ";
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 700;
+  }
+}

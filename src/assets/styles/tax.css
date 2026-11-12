@@ -1,0 +1,2 @@
+.row { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.5rem; }
+.row input { flex:1 1 220px; }

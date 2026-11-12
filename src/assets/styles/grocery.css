@@ -1,0 +1,22 @@
+.grocery-card {
+  background:#fff; border-radius:12px; box-shadow:0 8px 18px rgba(0,0,0,.06);
+  padding:1rem;
+}
+.grocery-card h2 { margin-top:0; }
+
+.g-form { display:grid; grid-template-columns: 1.2fr .8fr .6fr 1fr auto; gap:.5rem; }
+.g-form input { padding:.55rem .7rem; border:1px solid #d1d5db; border-radius:8px; }
+.g-form button { background:#10a37f; color:#fff; border:none; border-radius:8px; padding:.55rem .9rem; cursor:pointer; }
+.g-form button:hover { background:#0f8b6d; }
+
+.g-list { margin-top:.75rem; border:1px solid #eef2f6; border-radius:8px; overflow:hidden; }
+.g-row { display:grid; grid-template-columns: 1.2fr .8fr .7fr .5fr .8fr 40px; gap:.5rem; padding:.45rem .6rem; align-items:center; }
+.g-header { background:#f8fafc; font-weight:600; color:#334155; }
+.g-row:nth-child(odd){ background:#fafcff; }
+.g-row .muted { color:#6b7280; }
+.g-row .bold { font-weight:700; }
+.g-row .del { background:#ef4444; color:#fff; border:none; border-radius:6px; cursor:pointer; padding:.35rem; }
+.g-row .del:hover { background:#dc2626; }
+
+.g-summary { margin-top:.8rem; }
+.g-summary p { margin:.2rem 0; font-size:1.05rem; }

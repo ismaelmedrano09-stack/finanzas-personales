@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: #fff; font-family: "Segoe UI", Arial, sans-serif; color: #333; }
+  .lienzo { width: 1000px; margin-bottom: 40px; border: 2px solid #444; background: #fff; }
+  .lienzo.movil { width: 360px; }
+  .barra { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #d9d9d9; border-bottom: 2px solid #444; font-weight: 700; }
+  .menu { display: flex; gap: 8px; padding: 10px 18px; border-bottom: 2px solid #444; overflow: hidden; }
+  .menu span { padding: 6px 12px; border: 1.5px solid #666; border-radius: 6px; font-size: 13px; white-space: nowrap; }
+  .menu span.act { background: #555; color: #fff; }
+  .cuerpo { padding: 18px; display: grid; gap: 14px; }
+  .fila { display: grid; gap: 14px; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); } .c5 { grid-template-columns: 1fr 1fr 2fr 1fr auto; align-items: end; }
+  .caja { border: 1.5px solid #666; border-radius: 6px; padding: 12px; min-height: 56px; }
+  .caja h4 { margin: 0 0 8px; font-size: 14px; }
+  .dato small { display: block; color: #777; font-size: 12px; } .dato b { font-size: 18px; }
+  .campo { font-size: 12px; color: #666; } .campo i { display: block; margin-top: 4px; height: 34px; border: 1.5px solid #666; border-radius: 5px; background: #f4f4f4; font-style: normal; padding: 8px; color: #999; }
+  .boton { display: inline-block; padding: 9px 16px; border: 1.5px solid #333; border-radius: 6px; background: #555; color: #fff; font-size: 13px; font-weight: 700; text-align: center; }
+  .boton.sec { background: #fff; color: #333; }
+  .linea { display: grid; grid-template-columns: 1.1fr 2.2fr 1.4fr 1fr 1.3fr; gap: 8px; padding: 9px 4px; border-bottom: 1px solid #bbb; font-size: 13px; align-items: center; }
+  .linea.cab { font-weight: 700; color: #666; font-size: 12px; text-transform: uppercase; }
+  .pre { grid-template-columns: 1.6fr 1fr 1fr 1fr 2fr; }
+  .prog { height: 9px; border: 1.5px solid #666; border-radius: 9px; } .prog i { display: block; height: 100%; background: #777; border-radius: 9px; }
+  .graf { height: 170px; border: 1.5px dashed #777; border-radius: 6px; display: grid; place-items: center; color: #777; font-size: 13px; background: repeating-linear-gradient(45deg, #fafafa, #fafafa 10px, #f0f0f0 10px, #f0f0f0 20px); }
+  .nota { font-size: 12px; color: #777; }
+  .login { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+  .login .izq { background: #d9d9d9; display: grid; place-items: center; border-right: 2px solid #444; font-weight: 700; font-size: 22px; text-align: center; padding: 20px; }
+  .login .der { padding: 50px 60px; display: grid; gap: 14px; align-content: center; }
+  .toggle { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1.5px solid #666; border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 700; } .toggle span { padding: 7px 16px; } .toggle .act { background: #555; color: #fff; }
+  .tarjeta { border-bottom: 1px solid #bbb; padding: 9px 2px; font-size: 13px; display: grid; grid-template-columns: 1fr auto; gap: 3px; }
+</style>
+</head>
+<body>
+
+<div class="lienzo" id="p1">
+  <div class="login">
+    <div class="izq">Bienvenido<br><span style="font-weight:400;font-size:14px">Tu asistente de finanzas personales</span></div>
+    <div class="der">
+      <b style="font-size:20px">Iniciar sesión</b>
+      <div class="campo">Correo electrónico<i>tu@correo.com</i></div>
+      <div class="campo">Contraseña<i>••••••••</i></div>
+      <div class="boton">Entrar</div>
+      <div class="nota">¿No tienes cuenta? <u>Regístrate</u> → nombre, correo, contraseña y confirmación</div>
+    </div>
+  </div>
+</div>
+
+<div class="lienzo" id="p2">
+  <div class="barra"><span>Panel de control financiero</span><span><span class="boton sec">Modo oscuro</span> <span class="boton sec">Cerrar sesión</span></span></div>
+  <div class="menu"><span class="act">Inicio</span><span>Movimientos</span><span>Presupuesto</span><span>Reportes</span><span>Categorías</span><span>Calendario</span><span>Súper</span><span>Créditos</span><span>Noticias</span><span>Perfil</span></div>
+  <div class="cuerpo">
+    <div class="caja" style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:18px">Hola, [nombre]</b><div class="nota">Mensaje con el saldo del mes</div></div><div><span class="boton">Registrar movimiento</span> <span class="boton">Reporte general</span></div></div>
+    <div class="fila c4"><div class="caja dato"><small>Ingresos</small><b>$ 0.00</b></div><div class="caja dato"><small>Gastos</small><b>$ 0.00</b></div><div class="caja dato"><small>Saldo del periodo</small><b>$ 0.00</b></div><div class="caja dato"><small>Pagos próximos</small><b>0</b></div></div>
+    <div class="fila c3">
+      <div class="caja"><h4>Presupuesto del mes</h4><div class="graf" style="height:110px">Anillo: % del presupuesto usado</div><div class="nota" style="margin-top:8px">Categorías excedidas</div></div>
+      <div class="caja"><h4>Próximos pagos (7 días)</h4><div class="tarjeta"><span>Concepto · fecha</span><b>$</b></div><div class="tarjeta"><span>Concepto · fecha</span><b>$</b></div></div>
+      <div class="caja"><h4>Accesos rápidos</h4><div class="fila c2"><span class="boton sec">Movimientos</span><span class="boton sec">Presupuesto</span><span class="boton sec">Reportes</span><span class="boton sec">Calendario</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="lienzo" id="p3">
+  <div class="barra"><span>Panel de control financiero</span><span class="boton sec">Cerrar sesión</span></div>
+  <div class="menu"><span>Inicio</span><span class="act">Movimientos</span><span>Presupuesto</span><span>Reportes</span><span>Categorías</span><span>Calendario</span><span>…</span></div>
+  <div class="cuerpo">
+    <div class="caja">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h4 style="margin:0">Nuevo movimiento</h4><div class="toggle"><span class="act">Gasto</span><span>Ingreso</span></div></div>
+      <div class="fila c5"><div class="campo">Monto<i>0.00</i></div><div class="campo">Fecha<i>dd/mm/aaaa</i></div><div class="campo">Concepto<i>Ej. Despensa</i></div><div class="campo">Categoría<i>Transporte ▾</i></div><div class="boton">Registrar</div></div>
+    </div>
+    <div class="caja">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h4 style="margin:0">Movimientos de [mes]</h4><div><span class="boton sec">‹</span> <span class="boton sec">[mes y año]</span> <span class="boton sec">›</span></div></div>
+      <div class="fila c4" style="margin-bottom:10px"><div class="caja dato"><small>Ingresos</small><b>$</b></div><div class="caja dato"><small>Gastos</small><b>$</b></div><div class="caja dato"><small>Saldo</small><b>$</b></div><div class="caja dato"><small>Movimientos</small><b>#</b></div></div>
+      <div class="fila c3" style="margin-bottom:6px"><div class="campo">Tipo<i>Todos ▾</i></div><div class="campo">Categoría<i>Todas ▾</i></div><div class="campo">Buscar por concepto<i></i></div></div>
+      <div class="linea cab"><span>Fecha</span><span>Concepto</span><span>Categoría</span><span>Monto</span><span></span></div>
+      <div class="linea"><span>dd mmm aaaa</span><span>Concepto del gasto</span><span>● Categoría</span><span>− $ 0.00</span><span><span class="boton sec" style="padding:4px 8px">Editar</span> <span class="boton sec" style="padding:4px 8px">Eliminar</span></span></div>
+      <div class="linea"><span>dd mmm aaaa</span><span>Concepto del ingreso</span><span>● Categoría</span><span>+ $ 0.00</span><span><span class="boton sec" style="padding:4px 8px">Editar</span> <span class="boton sec" style="padding:4px 8px">Eliminar</span></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="lienzo" id="p4">
+  <div class="barra"><span>Panel de control financiero</span><span class="boton sec">Cerrar sesión</span></div>
+  <div class="menu"><span>Inicio</span><span>Movimientos</span><span class="act">Presupuesto</span><span>Reportes</span><span>Categorías</span><span>…</span></div>
+  <div class="cuerpo">
+    <div class="fila c4"><div class="caja dato"><small>Presupuestado</small><b>$</b></div><div class="caja dato"><small>Gastado</small><b>$</b></div><div class="caja dato"><small>Disponible / excedido</small><b>$</b></div><div class="caja dato"><small>Saldo del periodo</small><b>$</b></div></div>
+    <div class="caja">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Presupuesto vs. gasto real por categoría</h4><span class="boton sec">Copiar del mes anterior</span></div>
+      <div class="linea pre cab"><span>Categoría</span><span>Presupuesto</span><span>Gastado</span><span>Diferencia</span><span>Avance</span></div>
+      <div class="linea pre"><span>● Renta</span><span class="campo"><i style="margin:0">0.00</i></span><span>$</span><span>$</span><span class="prog"><i style="width:100%"></i></span></div>
+      <div class="linea pre"><span>● Comida</span><span class="campo"><i style="margin:0">0.00</i></span><span>$</span><span>$</span><span class="prog"><i style="width:45%"></i></span></div>
+      <div class="linea pre"><span>● Transporte</span><span class="campo"><i style="margin:0">0.00</i></span><span>$</span><span>$</span><span class="prog"><i style="width:25%"></i></span></div>
+      <div class="linea pre" style="font-weight:700"><span>Total</span><span>$</span><span>$</span><span>$</span><span></span></div>
+    </div>
+    <div class="fila c2"><div class="caja"><h4>Planeado contra gastado</h4><div class="graf">Gráfica de barras por categoría</div></div><div class="caja"><h4>Meta de ahorro y recomendaciones</h4><div class="campo">Meta mensual<i>0.00</i></div><div class="nota" style="margin-top:10px">Lista de recomendaciones según los datos del periodo</div></div></div>
+  </div>
+</div>
+
+<div class="lienzo" id="p5">
+  <div class="barra"><span>Panel de control financiero</span><span class="boton sec">Cerrar sesión</span></div>
+  <div class="menu"><span>Inicio</span><span>Movimientos</span><span>Presupuesto</span><span class="act">Reportes</span><span>Categorías</span><span>…</span></div>
+  <div class="cuerpo">
+    <div class="caja" style="display:flex;justify-content:space-between;align-items:center"><h4 style="margin:0">Reporte de [mes]</h4><div><span class="boton sec">‹</span> <span class="boton sec">[mes y año]</span> <span class="boton sec">›</span> <span class="boton">Descargar PDF</span></div></div>
+    <div class="fila c4"><div class="caja dato"><small>Ingresos</small><b>$</b></div><div class="caja dato"><small>Gastos</small><b>$</b></div><div class="caja dato"><small>Saldo</small><b>$</b></div><div class="caja dato"><small>Presupuesto restante</small><b>$</b></div></div>
+    <div class="fila c2"><div class="caja"><h4>Gastos por categoría</h4><div class="graf">Gráfica de dona</div></div><div class="caja"><h4>Ingresos y gastos por mes</h4><div class="graf">Gráfica de barras (6 meses)</div></div></div>
+    <div class="caja"><h4>Histórico mensual</h4><div class="linea cab" style="grid-template-columns:2fr 1fr 1fr 1fr"><span>Mes</span><span>Ingresos</span><span>Gastos</span><span>Saldo</span></div><div class="linea" style="grid-template-columns:2fr 1fr 1fr 1fr"><span>[mes anterior]</span><span>$</span><span>$</span><span>$</span></div><div class="linea" style="grid-template-columns:2fr 1fr 1fr 1fr"><span>[mes actual]</span><span>$</span><span>$</span><span>$</span></div></div>
+  </div>
+</div>
+
+<div class="lienzo movil" id="p6">
+  <div class="barra" style="display:block">Panel de control financiero<div style="margin-top:8px" class="boton sec">Cerrar sesión</div></div>
+  <div class="menu"><span>Inicio</span><span class="act">Movimientos</span><span>Presupuesto</span><span>Rep…</span></div>
+  <div class="cuerpo">
+    <div class="caja"><h4>Nuevo movimiento</h4><div class="toggle" style="margin-bottom:10px"><span class="act">Gasto</span><span>Ingreso</span></div><div class="fila c2"><div class="campo">Monto<i>0.00</i></div><div class="campo">Fecha<i>dd/mm/aaaa</i></div></div><div class="campo" style="margin-top:10px">Concepto<i></i></div><div class="campo" style="margin:10px 0">Categoría<i>Transporte ▾</i></div><div class="boton">Registrar gasto</div></div>
+    <div class="caja"><h4>Movimientos de [mes]</h4><div class="fila c2"><div class="caja dato"><small>Ingresos</small><b>$</b></div><div class="caja dato"><small>Gastos</small><b>$</b></div></div>
+      <div class="tarjeta" style="margin-top:8px"><span>dd mmm aaaa</span><b>− $ 0.00</b><span>Concepto</span><span></span><span>● Categoría</span><span></span><span><span class="boton sec" style="padding:4px 8px">Editar</span> <span class="boton sec" style="padding:4px 8px">Eliminar</span></span></div>
+      <div class="tarjeta"><span>dd mmm aaaa</span><b>+ $ 0.00</b><span>Concepto</span><span></span><span>● Categoría</span><span></span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

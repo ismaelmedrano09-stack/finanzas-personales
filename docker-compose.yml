@@ -1,0 +1,26 @@
+# Base de datos MySQL 8 para desarrollo local.
+# Arranque:  docker compose up -d
+# Se publica en el puerto 3307 del equipo para no chocar con otro MySQL.
+services:
+  db:
+    image: mysql:8.0
+    container_name: finanzas-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: finanzas
+      MYSQL_USER: finanzas_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:-finanzas_local_dev}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-finanzas_root_dev}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - finanzas_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ufinanzas_app -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  finanzas_mysql_data:
