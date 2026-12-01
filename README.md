@@ -64,6 +64,32 @@ Con `npm run build`, la API sirve también la interfaz compilada. Basta `npm run
 
 Crea una base y un usuario en tu servidor MySQL y ajusta `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` y `DB_NAME` en `api/.env`.
 
+## Despliegue en Railway
+
+El `Dockerfile` de la raíz compila Vue y ejecuta Express en un único servicio. Las llamadas a `/api` usan el mismo dominio que la web. La base de datos es un servicio MySQL separado, con almacenamiento persistente.
+
+1. Crea un servicio MySQL en el proyecto de Railway y conecta otro servicio al repositorio de GitHub, rama `main`, con la raíz del repositorio como directorio de trabajo. Railway detecta el `Dockerfile` automáticamente.
+2. En el servicio de la aplicación, define las siguientes variables. Las referencias suponen que el servicio de base de datos se llama `MySQL`:
+
+| Variable | Valor |
+|----------|-------|
+| `NODE_ENV` | `production` |
+| `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
+| `DB_PORT` | `${{MySQL.MYSQLPORT}}` |
+| `DB_USER` | `${{MySQL.MYSQLUSER}}` |
+| `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
+| `DB_NAME` | `${{MySQL.MYSQLDATABASE}}` |
+| `JWT_SECRET` | Un secreto nuevo, aleatorio y de al menos 32 bytes; solo en Railway |
+| `JWT_EXPIRES_IN` | `8h` |
+
+3. Configura la comprobación de salud en `/api/health`, con un límite de 300 segundos. La API respeta el `PORT` que Railway proporciona. La comprobación devuelve 503 si no puede consultar MySQL.
+4. Genera un dominio público para la aplicación. Define `FRONT_ORIGIN` con esa URL HTTPS, sin barra final, y vuelve a desplegar.
+5. Abre la web y registra una cuenta nueva. El esquema se crea automáticamente, sin copiar usuarios ni información financiera local. Verifica también que `/api/health` devuelve `{"ok":true}`.
+
+`OPENROUTER_API_KEY` es opcional y debe establecerse únicamente como variable de Railway. Sin ella, las recomendaciones locales siguen disponibles. Las credenciales y archivos `.env` no deben subirse a GitHub ni incluirse en la imagen Docker.
+
+La configuración del servicio se gestiona en Railway. No se incluye `railway.json`: el sistema anterior de configuración está deprecado para servicios nuevos. Documentación: [Dockerfiles](https://docs.railway.com/builds/dockerfiles), [comprobaciones de salud](https://docs.railway.com/deployments/healthchecks) y [configuración actual](https://docs.railway.com/infrastructure-as-code).
+
 ## Pruebas
 
 - API: con la API en ejecución, `npm --prefix api test` comprueba registro, acceso, movimientos, presupuesto, calendario, compras y separación por usuario.

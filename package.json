@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "start": "npm --prefix api start",
     "preview": "vite preview",
     "preview:host": "vite preview --host 0.0.0.0",
     "dev:host": "vite --host 0.0.0.0",
